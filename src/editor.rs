@@ -16,7 +16,6 @@ impl Editor {
         loop {
             match read() {
                 Ok(Key(event)) => {
-
                     println!("{event:?} \r");
 
                     if let Char(c) = event.code
