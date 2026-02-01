@@ -17,18 +17,14 @@ impl Editor {
             match read() {
                 Ok(Key(event)) => {
 
-                    println!("{:?} \r", event);
+                    println!("{event:?} \r");
 
-                    match event.code {
-                        Char(c) => {
-                            if c == 'q' {
-                                break;
-                            }
-                        },
-                        _ => (),
-                    }
+                    if let Char(c) = event.code
+                        && c == 'q' {
+                            break;
+                        }
                 },
-                Err(err) => println!("Error: {}", err),
+                Err(err) => println!("Error: {err}"),
                 _ => (),
             }
         }
