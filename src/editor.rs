@@ -50,13 +50,13 @@ impl Editor {
                 y = y.saturating_sub(1);
             }
             KeyCode::Down => {
-                y = y.saturating_add(1);
+                y = min(height.saturating_sub(1), y.saturating_add(1));
             }
             KeyCode::Left => {
                 x = x.saturating_sub(1);
             }
             KeyCode::Right => {
-                x = min(width.saturating_add(1), x.saturating_add(1));
+                x = min(width.saturating_sub(1), x.saturating_add(1));
             }
             KeyCode::PageUp => {
                 y = 0;
