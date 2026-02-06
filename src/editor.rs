@@ -107,6 +107,7 @@ impl Editor {
         Terminal::hide_caret()?;
         if self.should_quit {
             Terminal::clear_screen()?;
+            Terminal::move_caret_to(Position { col: 0, row: 0 })?;
             Terminal::print("Goodbye.\r\n")?;
         } else {
             View::render()?;
